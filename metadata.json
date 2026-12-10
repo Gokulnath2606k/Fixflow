@@ -1,0 +1,6 @@
+{
+  "name": "FixFlow",
+  "description": "Smart Field Service & Maintenance Management SaaS Platform with multi-company tenant isolation, work order lifecycle, preventive maintenance, inventory, billing, and role-based dashboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

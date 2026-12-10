@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: fixflow
+      POSTGRES_USER: fixflow_app
+      POSTGRES_PASSWORD: ${SQL_PASSWORD:-change_me_local}
+    ports:
+      - "5432:5432"
+    volumes:
+      - fixflow_pgdata:/var/lib/postgresql/data
+
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - postgres
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      SQL_HOST: postgres
+      SQL_USER: fixflow_app
+      SQL_PASSWORD: ${SQL_PASSWORD:-change_me_local}
+      SQL_DB_NAME: fixflow
+
+volumes:
+  fixflow_pgdata:
